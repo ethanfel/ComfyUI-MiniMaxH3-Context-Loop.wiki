@@ -29,6 +29,24 @@ schedule, v2, and research graphs live in `example_workflows/Archive/`. They
 remain useful for migration and compatibility, but are not recommended starting
 points.
 
-The [complete repository catalog](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/README.md)
-contains exact timing, required assets, topology, experimental status, and
-prompt/media credits for every maintained example.
+## What each family demonstrates
+
+- **T2V:** two generated scenes, one sampling body, generated audio, and a
+  standard 22-frame Guide transition.
+- **I2V:** the opening image passes only to scene 1; later scenes continue from
+  Motion Context instead of reapplying the image.
+- **FL2V:** Frame Index Switch alternates explicit last-frame destinations by
+  scene index.
+- **Ref2V:** Basic uses global native references; Tagged activates readable
+  `@tags`; Studio adds experimental timeline authoring and run restoration.
+- **Source Audio Ref2V:** Source Timeline registers one full track, and Current
+  Shot provides exact scene-local reference slices.
+- **Masked inpaint:** source AV, mask slicing, exact H3 mask cells, checkpoints,
+  review, and assembly remain in the normal loop.
+- **Masked extension:** a protected 39-frame picture/audio prefix continues
+  existing footage; the chained version adds review and a tagged image ref.
+- **Bridge:** protects both endpoints and generates only the missing middle in
+  one non-recursive target.
+
+See [Example assets](Example-Assets) before opening I2V, FL2V, Ref2V, or masked
+examples. See [Node reference](Node-Reference) when identifying graph stages.

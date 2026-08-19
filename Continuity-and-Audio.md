@@ -46,5 +46,42 @@ Common combinations:
 Generated scene audio is still saved as WAV sidecars when connected to Segment
 + Checkpoint, even if Source becomes the final soundtrack.
 
-For exact timing, trimming, seam diagnostics, and experimental reference-grid
-alignment, use the [complete audio guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/AUDIO_AND_CONTINUITY.md).
+## Trimming and final timing
+
+Loop Trim removes the repeated picture prefix. With `match_tail=true`, it also
+time-conforms the small H3 audio-grid mismatch to the exact delivered-picture
+duration. Connect its AUDIO output directly; masked-AV overlap audio travels
+privately inside that output to Segment + Checkpoint.
+
+`images_with_overlap` is a separate visual stream for assembly blending. It
+does not alter the normal hard-trimmed images or audio.
+
+## Generated audio sidecars
+
+When decoded audio reaches Segment + Checkpoint, each accepted scene saves an
+uncompressed WAV under:
+
+```text
+ComfyUI/output/h3_chains/<run_name>/generated_audio/
+```
+
+Completed assembly also writes a combined generated WAV even when Source is
+the selected final soundtrack. This keeps H3 ambience, effects, or performance
+available for post-production.
+
+## Experimental source-reference alignment
+
+For a 362-frame source window, stock H3 can produce one extra audio-reference
+latent step after padding. Current Shot's `align_audio_reference` option trims
+only the Ref2VA slice to 15.070 seconds. It does not change the full source
+track used by assembly. Leave it off for stock frame-exact comparisons.
+
+## Measure an audio join
+
+Place **Seam Probe** between the current untrimmed audio decode and Loop Trim.
+Connect the predecessor AV latent, H3 audio VAE, and the same `trim_frames`.
+It reports timing offset, correlation, broadband level step, and low-frequency
+ambience-floor change. Strongly periodic music can alias by one full cycle.
+
+Next: [Source Timeline and tagged audio](References-and-Source-Media),
+[Plan reference](Plan-Reference), or [Troubleshooting](Troubleshooting).

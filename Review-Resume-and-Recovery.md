@@ -49,6 +49,33 @@ Run files live under:
 ComfyUI/output/h3_chains/<run_name>/
 ```
 
-See the [complete recovery guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/RUNS_AND_RECOVERY.md)
-for checkpoint revisions, artifacts, blend recovery, Run Manager assets, and
-PNG export.
+## Run folder contents
+
+A run may contain:
+
+- accepted segment MP4 files;
+- generated-audio WAV files;
+- sampler AV latents and context metadata;
+- Plan, prompt, seed, dependency, and workflow archives;
+- earlier checkpoint revisions after a retry;
+- archived reference assets and a recoverable Source Timeline;
+- completed or partial assembled outputs.
+
+Writes are atomic: an interrupted retry does not replace a previously valid
+checkpoint with a partial artifact.
+
+## Restore an earlier revision
+
+Run Manager and the checkpoint browser can select an earlier scene revision.
+Restoring it also restores the matching prompt, seed, Plan values, and connected
+0.5 policy state saved with that revision. Later revisions remain available.
+
+## Visual blend recovery
+
+Each scene records the assembly-only overlap entering it. Partial or recovered
+assembly can reconstruct the same blend schedule without rerunning diffusion.
+Legacy checkpoints without this metadata fall back to their original hard-trim
+behavior.
+
+Next: [Plan and scene authoring](Plan-and-Scene-Authoring),
+[Plan reference](Plan-Reference), or [Troubleshooting](Troubleshooting).

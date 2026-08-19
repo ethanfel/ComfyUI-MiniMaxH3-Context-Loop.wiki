@@ -36,6 +36,38 @@ older renders.
 Ordinary AV extension creates its own temporal prefix mask and does **not**
 need a user-supplied spatial mask.
 
-See the [complete masked-editing guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/MASKED_EDITING.md)
-for audio modes, tracked timelines, outpaint preparation, mask composition,
-and bridge target construction.
+## Audio mask choices
+
+- **Preserve source audio:** the complete target audio stream is protected.
+- **Generate audio:** the target audio stream remains denoisable.
+- **Custom audio mask:** supply a time mask when only selected sound regions
+  should regenerate.
+
+Video and audio masks use `0 = preserve`, `1 = generate` after the user's mask
+meaning has been resolved.
+
+## Composition with chain continuation
+
+Apply Target Mask intersects an existing nested AV mask rather than replacing
+it. A protected incoming prefix therefore stays protected while a spatial mask
+selects additional generation cells in the remainder of the scene.
+
+## Outpainting
+
+Prepare source frames at the final H3 canvas size before encoding. Place the
+source image in the region to preserve, fill the expanded canvas as intended,
+and provide a mask whose generation region covers the new area. Width and
+height must remain divisible by 32.
+
+## Two-ended bridge
+
+Two-Clip AV Bridge places a source tail and destination head into one empty
+joint target. Both endpoint windows are protected; only the middle is
+denoised. A 39-frame endpoint maps exactly to 12 video and 65 audio latent
+steps. The bridge is a single target operation rather than a recursive loop.
+
+Changing mask-conversion mode changes generation. Update the Plan generation
+fingerprint and regenerate affected accepted scenes before resuming.
+
+Next: [Node reference](Node-Reference), [Continuity and audio](Continuity-and-Audio),
+or [Troubleshooting](Troubleshooting).

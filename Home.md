@@ -10,22 +10,23 @@ the accepted result from disk.
 
 ## Start here
 
-1. **New installation:** [Getting started](Getting-Started.md)
-2. **Not sure which JSON to open:** [Workflow chooser](Workflow-Chooser.md)
-3. **Something is not working:** [Troubleshooting](Troubleshooting.md)
+1. **New installation:** [Getting started](Getting-Started)
+2. **Not sure which JSON to open:** [Workflow chooser](Workflow-Chooser)
+3. **Something is not working:** [Troubleshooting](Troubleshooting)
 
 ## Find the task you want
 
 | I want to… | Go here |
 |---|---|
-| Make a multi-scene T2V, I2V, FL2V, or Ref2V video | [Workflow chooser](Workflow-Chooser.md) |
-| Decide how one scene connects to the next | [Continuity and audio](Continuity-and-Audio.md) |
-| Use image, motion-video, or audio references | [References and source media](References-and-Source-Media.md) |
-| Continue existing footage or use a source soundtrack | [References and source media](References-and-Source-Media.md#source-timeline) |
-| Inpaint, outpaint, extend a clip, or bridge two clips | [Masked editing](Masked-Editing.md) |
-| Retry a scene or recover an interrupted run | [Review, resume, and recovery](Review-Resume-and-Recovery.md) |
-| Understand where a feature came from | [Feature origins](Feature-Origins.md) |
-| Look up detailed Plan fields or architecture | [Advanced reference](Advanced-Reference.md) |
+| Make a multi-scene T2V, I2V, FL2V, or Ref2V video | [Workflow chooser](Workflow-Chooser) |
+| Write and manage a scene Plan | [Plan and scene authoring](Plan-and-Scene-Authoring) |
+| Decide how one scene connects to the next | [Continuity and audio](Continuity-and-Audio) |
+| Use image, motion-video, or audio references | [References and source media](References-and-Source-Media) |
+| Continue existing footage or use a source soundtrack | [References and source media](References-and-Source-Media#source-timeline) |
+| Inpaint, outpaint, extend a clip, or bridge two clips | [Masked editing](Masked-Editing) |
+| Retry a scene or recover an interrupted run | [Review, resume, and recovery](Review-Resume-and-Recovery) |
+| Find a node or Plan setting | [Advanced reference](Advanced-Reference) |
+| Understand where a feature came from | [Feature origins](Feature-Origins) |
 
 ## What is different about this pack?
 

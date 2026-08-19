@@ -1,20 +1,32 @@
 ## MiniMax H3 Contex Loop
 
-- [Home](Home.md)
-- [Getting started](Getting-Started.md)
-- [Workflow chooser](Workflow-Chooser.md)
+- [Home](Home)
+- [Getting started](Getting-Started)
+- [Workflow chooser](Workflow-Chooser)
 
-### Common tasks
+### Create and control
 
-- [Continuity and audio](Continuity-and-Audio.md)
-- [References and source media](References-and-Source-Media.md)
-- [Masked editing](Masked-Editing.md)
-- [Review, resume, and recovery](Review-Resume-and-Recovery.md)
-- [Troubleshooting](Troubleshooting.md)
+- [Plan and scene authoring](Plan-and-Scene-Authoring)
+- [Continuity and audio](Continuity-and-Audio)
+- [References and source media](References-and-Source-Media)
+- [Masked editing](Masked-Editing)
+- [Advanced workflows](Advanced-Workflows)
 
-### Project reference
+### Recover and diagnose
 
-- [Feature origins](Feature-Origins.md)
-- [Advanced reference](Advanced-Reference.md)
+- [Review, resume, and recovery](Review-Resume-and-Recovery)
+- [Troubleshooting](Troubleshooting)
+- [Compatibility and migration](Compatibility-and-Migration)
+
+### Look up
+
+- [Plan reference](Plan-Reference)
+- [Node reference](Node-Reference)
+- [Example assets](Example-Assets)
+- [Feature origins](Feature-Origins)
+- [All reference pages](Advanced-Reference)
+
+### Project
+
 - [Repository](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop)
 - [Issues](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/issues)

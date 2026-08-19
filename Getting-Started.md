@@ -23,7 +23,7 @@ Restart ComfyUI and reload the browser.
 ## Your first run
 
 1. Download [T2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20T2V%20-%20Normal.json)
-   or choose another example in the [workflow chooser](Workflow-Chooser.md).
+   or choose another example in the [workflow chooser](Workflow-Chooser).
 2. Drag the JSON onto the ComfyUI canvas.
 3. Resolve any red model selections. The example model files are not bundled.
 4. Give **MiniMax H3 Contex Loop Plan** a unique `run_name`.
@@ -53,8 +53,9 @@ the `17k+5` frame grid.
 ## Example assets
 
 Some workflows need bundled images, masks, or footage copied into
-`ComfyUI/input/`. The [asset guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/assets/README.md)
-lists the exact files and licenses.
+`ComfyUI/input/`. [Example assets](Example-Assets) lists the exact files,
+sources, and licenses.
 
-Next: [Choose a workflow](Workflow-Chooser.md) or
-[understand continuity](Continuity-and-Audio.md).
+Next: [Choose a workflow](Workflow-Chooser),
+[write a Plan](Plan-and-Scene-Authoring), or
+[understand continuity](Continuity-and-Audio).

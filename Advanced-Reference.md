@@ -1,20 +1,36 @@
 # Advanced reference
 
-Most users should start with [Getting started](Getting-Started.md) and open a
-maintained example. The documents below are the detailed source of truth.
+Everything below is a wiki page. Choose the smallest reference that answers
+your question.
 
-| Reference | Covers |
+## Authoring and graph lookup
+
+| Reference | Use it for |
 |---|---|
-| [Complete Plan format](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/H3_CHAIN_FORMAT_GUIDE.md) | Full Plan JSON, timing, seeds, fields, prompts, and node settings |
-| [Scene authoring](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/SCENE_AUTHORING.md) | Editors, revisions, seeds, and bounded ranges |
-| [Audio and continuity](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/AUDIO_AND_CONTINUITY.md) | Policies, source timing, transitions, trimming, and Seam Probe |
-| [References](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/SCHEDULED_REFERENCES.md) | Tags, semantic anchors, schedules, compliance, and fingerprints |
-| [Masked editing](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/MASKED_EDITING.md) | Masks, source targets, audio modes, outpaint, and bridges |
-| [Runs and recovery](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/RUNS_AND_RECOVERY.md) | Review, checkpoints, Run Manager, assembly, and PNG export |
-| [Advanced workflows](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/ADVANCED_WORKFLOWS.md) | Existing video, long context, last-frame targets, and re-filming |
-| [Compatibility](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/COMPATIBILITY.md) | Native/fallback patches, H3-Multishot, SolAttn, and platforms |
-| [Migrating to 0.5](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/MIGRATING_TO_0_5.md) | 0.4 mappings, migration tool, rewiring, and resume behavior |
-| [Version 0.5 architecture](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/V0_5_ARCHITECTURE.md) | Frozen contracts and compatibility invariants |
-| [Feature traceability](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/FEATURE_TRACEABILITY.md) | Origins, local files, upstreams, PRs, and commits |
+| [Plan and scene authoring](Plan-and-Scene-Authoring) | Editing workflow, prompt structure, timing, revisions, and bounded runs |
+| [Plan reference](Plan-Reference) | Top-level and per-scene fields, policies, and resume-sensitive settings |
+| [Node reference](Node-Reference) | Finding a node and understanding its role in the graph |
+| [Workflow chooser](Workflow-Chooser) | Selecting a maintained starting JSON |
+| [Example assets](Example-Assets) | Required files, copying instructions, credits, and licenses |
 
-For release history, see the [changelog](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/CHANGELOG.md).
+## Generation behavior
+
+| Reference | Use it for |
+|---|---|
+| [Continuity and audio](Continuity-and-Audio) | Transition presets, audio policies, trimming, sidecars, and Seam Probe |
+| [References and source media](References-and-Source-Media) | `@tags`, semantic anchors, Source Timeline, schedules, and fingerprints |
+| [Masked editing](Masked-Editing) | Exact mask cells, audio masks, composition, outpaint, and bridges |
+| [Advanced workflows](Advanced-Workflows) | Existing-video continuation, long context, last frames, re-filming, and blends |
+
+## Reliability and project information
+
+| Reference | Use it for |
+|---|---|
+| [Review, resume, and recovery](Review-Resume-and-Recovery) | Review Gate, checkpoints, Run Manager, revisions, and assembly |
+| [Compatibility and migration](Compatibility-and-Migration) | Native/fallback behavior, coexistence, 0.4 mappings, and migration tool |
+| [Troubleshooting](Troubleshooting) | Symptom-first corrective actions and diagnostic nodes |
+| [Feature origins](Feature-Origins) | Upstream projects, relationship type, revisions, and licenses |
+
+The repository source remains the implementation authority, but normal usage
+and reference information should be available here without opening a raw
+Markdown document.

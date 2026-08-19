@@ -60,6 +60,51 @@ Do not return a Current Shot audio-slice fingerprint to Plan; that creates a
 graph cycle. Structured scene dependencies already record the exact source
 window used for generation.
 
-See the [complete reference guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/SCHEDULED_REFERENCES.md)
-for compliance modes, native numbering, storyboard anchors, previews, and the
-legacy numeric schedule route.
+## Compliance modes
+
+| Mode | Behavior |
+|---|---|
+| Strict | Compiles valid active aliases and stops on an unknown, inactive, or invalid tagged reference. |
+| Soft | Compiles valid aliases, warns about unresolved prompt tags, and continues. |
+| Disabled | Passes prompt text unchanged and makes scheduler-owned validation warning-only. |
+
+Errors outside reference scheduling remain real errors, including model/VAE
+wiring, sampling, continuation geometry, and checkpoint integrity failures.
+
+## Native numbering
+
+Active pictures, videos, and audio each receive compact numbering for the
+current scene. A later active `@hero` may become `<Picture 1>` when an earlier
+picture is inactive. This is why stable aliases are safer than handwritten
+native numbers when scene schedules change.
+
+## Picture storyboard mode
+
+Tagged Ref2VA can compile `#picture[time]` anchors as separate Qwen-only
+pictures with approximate timing instructions. This preserves more still-image
+detail than the default timestamped-video presentation but costs more Qwen
+visual tokens. Start at 512 or 768 resolution and use 1024/1280 selectively.
+
+## Legacy scheduled references
+
+Numeric selectors remain available when explicit ranges are useful:
+
+| Selector | Active scenes |
+|---|---|
+| blank, `all`, or `*` | Every scene |
+| `3` | Scene 3 |
+| `1:5` | Scenes 1 through 5 |
+| `1,3,5:8` | Scenes 1, 3, and 5 through 8 |
+
+Disjoint selectors are valid for references; disjoint generation ranges are
+not valid for a continued loop.
+
+## Resume fingerprints
+
+Static loader media, aliases, and selectors should participate in the Plan's
+generation fingerprint. Source Timeline and structured scene dependencies
+record scene-local media windows automatically. A changed reference invalidates
+only the accepted scenes that used it.
+
+Next: [Plan and scene authoring](Plan-and-Scene-Authoring),
+[Advanced workflows](Advanced-Workflows), or [Node reference](Node-Reference).

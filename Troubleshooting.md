@@ -28,8 +28,8 @@ the failing scene, setting, and corrective action.
 - **Run Manager** — saved Plan, prompt history, assets, and output folder.
 - **Load Manifest** — recover and assemble accepted work without rerendering.
 
-For runtime patch details and supported coexistence paths, use the
-[compatibility guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/docs/COMPATIBILITY.md).
+For runtime patch details, saved 0.4 graphs, and supported coexistence paths,
+use [Compatibility and migration](Compatibility-and-Migration).
 
 If the problem remains reproducible, open a
 [GitHub issue](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/issues)
