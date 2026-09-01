@@ -1,43 +1,38 @@
 # MiniMax H3 Contex Loop
 
-Create a multi-scene MiniMax H3 production with one reusable ComfyUI sampling
-body. Review every scene, retry mistakes, resume interrupted runs, and assemble
-the accepted result from disk.
+Build a multi-scene MiniMax H3 video with one reusable ComfyUI graph. Review
+each scene, retry mistakes, resume interrupted runs, and assemble accepted
+takes from disk.
 
-> This wiki describes the current **version 0.5** workflow on
-> `feature/0.5-workflow-ux`. Saved 0.4 workflows and checkpoints remain
-> supported.
+> **Contex** is the intentional repository spelling. This wiki follows the
+> current `nightly` branch. Models are not included.
 
 ## Start here
 
-1. **New installation:** [Getting started](Getting-Started)
-2. **Not sure which JSON to open:** [Workflow chooser](Workflow-Chooser)
-3. **Something is not working:** [Troubleshooting](Troubleshooting)
+1. [Install and make a first video](Getting-Started)
+2. [Choose the smallest workflow for your input](Workflow-Chooser)
+3. [Recognize the nodes and disabled branches](Node-Reference)
 
-## Find the task you want
+## Find your task
 
-| I want to… | Go here |
+| I want to… | Read this |
 |---|---|
-| Make a multi-scene T2V, I2V, FL2V, or Ref2V video | [Workflow chooser](Workflow-Chooser) |
-| Write and manage a scene Plan | [Plan and scene authoring](Plan-and-Scene-Authoring) |
-| Decide how one scene connects to the next | [Continuity and audio](Continuity-and-Audio) |
-| Use image, motion-video, or audio references | [References and source media](References-and-Source-Media) |
-| Continue existing footage or use a source soundtrack | [References and source media](References-and-Source-Media#source-timeline) |
-| Inpaint, outpaint, extend a clip, or bridge two clips | [Masked editing](Masked-Editing) |
-| Retry a scene or recover an interrupted run | [Review, resume, and recovery](Review-Resume-and-Recovery) |
-| Find a node or Plan setting | [Advanced reference](Advanced-Reference) |
-| Understand where a feature came from | [Feature origins](Feature-Origins) |
+| Write, reorder, or retry scenes | [Plan and scene authoring](Plan-and-Scene-Authoring) |
+| Manage pictures, video, audio, and Source-track assets | [Project Asset Carousel](Project-Assets) |
+| Choose visual continuity or audio behavior | [Continuity and audio](Continuity-and-Audio) |
+| Use prompt-selected or scheduled references | [References and source media](References-and-Source-Media) |
+| Inpaint, outpaint, extend, or bridge video | [Masked editing](Masked-Editing) |
+| Resume, restore, branch, or assemble a run | [Review, resume, and recovery](Review-Resume-and-Recovery) |
+| Fix a missing-node or runtime problem | [Troubleshooting](Troubleshooting) |
+| Move an older graph forward | [Compatibility and migration](Compatibility-and-Migration) |
 
-## What is different about this pack?
+## What the pack adds
 
-- A complete scene Plan runs through one recursive H3 graph.
-- Each scene becomes a recoverable checkpoint before you review it.
-- Continuity is a clear incoming-scene choice: Cut, Guide, or an AV-prefix
-  transition.
-- Long source media stays file-backed and is decoded one scene at a time.
-- Final assembly reads accepted scenes from disk instead of accumulating the
-  entire production as an image tensor.
+- One scene Plan drives one recursive sampler body.
+- Each take is checkpointed before review.
+- A simple Generation Profile controls visual and audio continuity.
+- Tagged references activate only when their `@tag` appears in the scene.
+- Accepted scenes can be resumed, branched, assembled, or upscaled later.
 
-If this is your first run, use a maintained **Normal** workflow and keep its
-supplied settings. Studio, semantic anchors, Detail Guide, and Detail AV are
-optional or experimental paths—not prerequisites.
+Start with a **Normal** workflow. Studio is an optional editorial interface; it
+does not improve the sampler.

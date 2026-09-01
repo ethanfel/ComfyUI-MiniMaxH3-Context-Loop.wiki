@@ -1,5 +1,15 @@
 # References and source media
 
+## Project library
+
+Use **Project Asset Carousel** when separate loader and tag nodes make the graph
+hard to manage. Connect its `project_assets` output to Plan and `references` to
+Tagged Ref2VA or Current Tagged Ref2VA Scene. Assign one asset as the Source
+track when the production uses long source video or audio.
+
+See [Project Asset Carousel](Project-Assets) for upload, roles, variants, and
+recovery storage.
+
 ## Prompt-driven references
 
 Give media stable aliases, then mention only what a scene needs:
@@ -11,8 +21,9 @@ Give media stable aliases, then mention only what a scene needs:
 ```
 
 Tagged Ref2VA activates the aliases present in the current scene prompt and
-compiles them to compact native H3 labels. A scene that does not mention the
-tag does not consume that reference.
+compiles them to compact native H3 labels. **Current Tagged Ref2VA Scene**
+combines this with Current Shot in newer compact graphs. A scene that does not
+mention the tag does not consume that reference.
 
 Use:
 

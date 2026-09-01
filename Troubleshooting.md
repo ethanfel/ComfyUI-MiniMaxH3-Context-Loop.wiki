@@ -9,7 +9,8 @@ the failing scene, setting, and corrective action.
 | Preflight says source is too short | Use a longer source, shorten the Plan, or run only through the last complete scene reported. |
 | AV transition rejects 22 or 56 context frames | AV-mask modes require a shared video/audio boundary. Start with 39 frames. |
 | Scene repeats too much at the join | Confirm Loop Trim is connected and receives Current Shot's `trim_frames`. |
-| Final audio is missing or wrong | Check all three Audio Policy axes and ensure decoded audio reaches Segment + Checkpoint. |
+| Final audio is missing or wrong | Check Generation Profile and ensure Loop Trim audio reaches Segment + Checkpoint. |
+| Motion Context node is missing | Install or update the MultiRef companion pack, then restart ComfyUI. |
 | Source audio or motion starts at the wrong place | Use Source Timeline and verify source FPS, skip origin, and the Current Shot window. |
 | A tracked mask is stretched or rejected | Exact mode needs one static mask or the exact raw scene-frame span. Use Loop Mask Slice. |
 | Masked editing changes the wrong area | Use the same `white = generate/preserve` convention in Grid Preview and Apply Target Mask. |
@@ -26,6 +27,7 @@ the failing scene, setting, and corrective action.
 - **Seam Probe** — correlation, timing offset, level step, and ambience-floor
   change across an audio boundary.
 - **Run Manager** — saved Plan, prompt history, assets, and output folder.
+- **Checkpoint Manager** — branches, alternates, active takes, and safe leaf cleanup.
 - **Load Manifest** — recover and assemble accepted work without rerendering.
 
 For runtime patch details, saved 0.4 graphs, and supported coexistence paths,

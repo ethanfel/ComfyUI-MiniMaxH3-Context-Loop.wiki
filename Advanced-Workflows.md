@@ -33,6 +33,18 @@ move or performance genuinely needs more history.
 AV-mask modes do not accept arbitrary lengths. They require a shared 24 fps
 video / 40 Hz audio boundary: 39, 90, 141, 192, or 243 frames.
 
+## Non-linear and composed context
+
+Use the supplied semantic-anchor or boundary-anchor workflows when the next
+scene needs a selected earlier moment instead of only the predecessor tail.
+These are deliberate advanced routes: their chosen media and fingerprints must
+remain part of resume validation.
+
+When more than one context source is composed, keep their ownership explicit:
+the recursive predecessor provides continuity, while references provide
+identity, motion, or sound guidance. Do not replace the saved continuation
+checkpoint merely to change a presentation reference.
+
 ## Last-frame destinations
 
 When core H3 Image to Video supplies `last_frame`, Contex Loop preserves that

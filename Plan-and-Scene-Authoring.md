@@ -6,15 +6,16 @@ prompts comfortable to edit. Both represent the same saved data.
 ## Recommended editing path
 
 1. Give Plan a unique `run_name`.
-2. Set shared defaults such as dimensions, duration, steps, transition, and
-   audio policy.
+2. Set shared defaults such as dimensions, duration, and steps; connect a
+   Generation Profile for visual and audio behavior.
 3. Add one scene card per intended shot.
 4. Edit the active scene in Scene Prompt Editor.
 5. Use each card's Advanced section only for a deliberate override.
 6. Run Preflight before loading H3.
 
 Plan Studio and Rich Scene Prompt Editor are optional experimental interfaces.
-They do not change sampling quality or the generation graph.
+They do not change sampling quality. Plan Studio also manages timeline
+placement, chapters, previews, and picture-only alternate final-cut takes.
 
 ## Minimal Plan shape
 
@@ -91,7 +92,7 @@ native H3 labels only for scenes that activate them.
 - Prompt history is branching: a retry can create a new revision without
   erasing the accepted or earlier wording.
 - Review Gate retry uses the active Plan/editor prompt. Its internal textarea
-  is hidden by default in version 0.5.
+  is hidden by default.
 - Reroll changes the active scene's seed and preserves the accepted
   predecessor.
 

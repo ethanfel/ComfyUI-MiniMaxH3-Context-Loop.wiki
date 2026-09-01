@@ -2,8 +2,13 @@
 
 ## Current runtime
 
-Version 0.5 expects a ComfyUI build with native **Add Guide for MiniMax H3**
+The current `nightly` branch expects a ComfyUI build with native **Add Guide for MiniMax H3**
 from [PR #15439](https://github.com/Comfy-Org/ComfyUI/pull/15439).
+
+Install the maintained
+[MultiRef companion pack](https://github.com/seitanism/ComfyUI-H3-Motion-Context-MultiRef)
+beside Contex Loop. It provides the public Motion Context node used by the
+supplied workflows.
 
 Guide, Latent Guide, and Detail Guide prefer that native path. AV-prefix and
 masked-editing operations use the per-token video/audio mask API merged from
@@ -15,8 +20,8 @@ code.
 
 ## Coexisting packs
 
-- NikoDemon80's H3 Motion Context pack may be installed beside this one.
-  Public node IDs are distinct.
+- NikoDemon80's original H3 Motion Context pack may coexist with Contex Loop;
+  its public node IDs are distinct. The supplied current workflows use MultiRef.
 - Known H3-Multishot payload hooks are retained.
 - Known SolAttn layout wrappers are retained.
 - Unknown H3 layout or payload wrappers produce a clear error instead of being

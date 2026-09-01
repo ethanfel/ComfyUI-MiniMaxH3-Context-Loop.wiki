@@ -10,6 +10,7 @@ your question.
 | [Plan and scene authoring](Plan-and-Scene-Authoring) | Editing workflow, prompt structure, timing, revisions, and bounded runs |
 | [Plan reference](Plan-Reference) | Top-level and per-scene fields, policies, and resume-sensitive settings |
 | [Node reference](Node-Reference) | Finding a node and understanding its role in the graph |
+| [Project Asset Carousel](Project-Assets) | Managing a project's pictures, video, audio, tags, and Source track |
 | [Workflow chooser](Workflow-Chooser) | Selecting a maintained starting JSON |
 | [Example assets](Example-Assets) | Required files, copying instructions, credits, and licenses |
 
@@ -31,6 +32,6 @@ your question.
 | [Troubleshooting](Troubleshooting) | Symptom-first corrective actions and diagnostic nodes |
 | [Feature origins](Feature-Origins) | Upstream projects, relationship type, revisions, and licenses |
 
-The repository source remains the implementation authority, but normal usage
-and reference information should be available here without opening a raw
-Markdown document.
+The wiki is the short user guide. The repository's
+[documentation index](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/docs/README.md)
+contains exact implementation, research, and migration references.

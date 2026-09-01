@@ -1,81 +1,80 @@
 # Review, resume, and recovery
 
-## At Review Gate
+## Review a take
 
-Every scene is checkpointed before review. You can:
+Every scene is checkpointed before Review Gate waits. You can approve, retry,
+reroll the seed, or approve and stop with a valid partial run.
 
-- **Approve** and continue to the next scene;
-- **Edit and retry** the same scene with the active Plan/editor prompt;
-- **Reroll** the same scene with a new seed;
-- **Approve and stop** to keep a valid partial run.
-
-The optional floating cancel action can stop and reroll the currently sampling
-scene. It does not discard an already accepted predecessor.
+Set `candidate_count` above 1 to collect several takes. The selected take—not
+simply the last generated one—becomes the exact context for the next scene.
+Checked alternatives remain in checkpoint history.
 
 ## Resume a run
 
-Keep the same `run_name`, reconnect the same generation dependencies, and set
-`start_clip` to the desired scene. A bounded `scene_range` accepts one scene
-such as `3` or one continuous range such as `3:8`.
+Keep the original `run_name` and generation dependencies, then set `start_clip`
+to the scene you want. `scene_range` accepts one scene (`3`) or one continuous
+range (`3:8`).
 
-Resume verification compares saved and current scene dependencies. A mismatch
-report tells you which scene and field changed and whether regeneration is
-required. Future-scene or assembly-only changes do not invalidate an accepted
-predecessor.
+Preflight compares the saved and current dependencies. Editing the scene being
+resumed or a later scene is safe; changing an accepted predecessor can require
+regeneration.
 
-Disabling `verify_resume_history` is an explicit expert override. It bypasses
-Plan/history matching but still checks saved file hashes, tensor shapes, and
-checkpoint consistency.
+`verify_resume_history = false` is an expert override. It skips Plan/history
+matching, but never skips missing files, hashes, tensor shapes, or checkpoint
+integrity checks.
 
-## Run Manager
+## Restore or branch
 
-Run Manager can:
+- **Run Manager** restores a saved Plan, Source Timeline, and archived loader
+  assets.
+- **Checkpoint Manager** previews immutable revisions, branches, and nested
+  final-cut alternates. It can activate a take or delete a safe inactive leaf.
+- **Load Manifest** verifies the longest contiguous accepted prefix for later
+  assembly. It does not run the sampler.
 
-- browse saved runs;
-- restore the saved Plan and prompt history;
-- archive loader-backed reference assets under the run folder;
-- reopen a run folder;
-- recover the Source Timeline needed by assembly.
+Checkpoint Manager outputs `selected_manifest`; it is not a Plan pass-through.
+Connect Plan only when you want run preselection or saved Plan restoration.
+
+## Alternate final-cut takes
+
+Use an alternate when one accepted scene needs a picture-only correction but
+later scenes already depend on the original checkpoint.
+
+1. Open the scene in Plan Studio.
+2. Expand **Alternate final-cut take**.
+3. Edit its prompt and seed, enable it, and queue.
+4. Approve it in Review Gate.
+
+The alternate replaces that scene's picture in preview and final assembly. It
+does not change downstream ancestry or audio. Plan Studio marks it `ALT`, and
+Checkpoint Manager nests it under the original take.
+
+Keep the same scene identity and duration. If a later scene exists, set its
+incoming blend to `0`; its saved overlap still shows the original picture.
 
 ## Assemble later
 
-Load Manifest and Assemble can finish a completed or interrupted run without
-sampling again. Partial assembly joins all accepted scenes. Saved latents can
-also be re-decoded one scene at a time into a PNG sequence.
-
-Run files live under:
+Unmute **Load Manifest → Assemble later** and queue only Assemble. Complete and
+partial manifests can be joined without sampling again.
 
 ```text
 ComfyUI/output/h3_chains/<run_name>/
 ```
 
-## Run folder contents
+This folder contains segments, checkpoints, revisions, generated-audio
+sidecars, final output, and recovery metadata. Writes are atomic, so an
+interrupted retry does not replace the last valid checkpoint.
 
-A run may contain:
+## Upscale a selected run
 
-- accepted segment MP4 files;
-- generated-audio WAV files;
-- sampler AV latents and context metadata;
-- Plan, prompt, seed, dependency, and workflow archives;
-- earlier checkpoint revisions after a retry;
-- archived reference assets and a recoverable Source Timeline;
-- completed or partial assembled outputs.
+Checkpoint Manager can feed a verified lineage to either:
 
-Writes are atomic: an interrupted retry does not replace a previously valid
-checkpoint with a partial artifact.
+- **Full-Chain Latent Video Adapter → SeedVR2** for one continuous disk-backed
+  video; or
+- the supplied **H3 LBH 3D** child-loop workflows for per-scene latent upscale.
 
-## Restore an earlier revision
+Upscale outputs live below `upscaled/<profile>/` and do not overwrite source
+checkpoints.
 
-Run Manager and the checkpoint browser can select an earlier scene revision.
-Restoring it also restores the matching prompt, seed, Plan values, and connected
-0.5 policy state saved with that revision. Later revisions remain available.
-
-## Visual blend recovery
-
-Each scene records the assembly-only overlap entering it. Partial or recovered
-assembly can reconstruct the same blend schedule without rerunning diffusion.
-Legacy checkpoints without this metadata fall back to their original hard-trim
-behavior.
-
-Next: [Plan and scene authoring](Plan-and-Scene-Authoring),
-[Plan reference](Plan-Reference), or [Troubleshooting](Troubleshooting).
+The repository's [full recovery guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/docs/RUNS_AND_RECOVERY.md)
+covers branch deletion, memory cleanup, blend schedules, and finishing options.

@@ -1,87 +1,67 @@
 # Continuity and audio
 
-Two policy nodes answer separate questions:
+Use **Generation Profile** for new workflows. It keeps the two user decisions
+separate: what the picture carries into the next scene, and what happens to
+sound.
 
-1. **Transition Policy:** what enters this scene from its predecessor?
-2. **Audio Policy:** what guides generation, continues between scenes, and
-   becomes the final soundtrack?
+## Choose scene continuity
 
-## Choose a transition
-
-| Transition | Carries into the scene | Recommended use |
+| Choice | Result | Start here? |
 |---|---|---|
-| Cut | Nothing | Start an independent scene. |
-| Guide | 22 clean RGB/VAE frames | Default motion handoff. Start here. |
-| Tone Carry Guide | Guide plus a detected tone correction | Experimental tone-continuity comparison. |
-| Latent Guide | 22 sampled video-latent guide frames | Opt-in path that avoids an RGB/VAE round trip. |
-| Detail Guide | Disposable tapered chroma-noise Guide | Experimental identity/detail comparison. |
-| Hard AV | Exact protected 39-frame picture prefix and optional sound | Strict AV-prefix continuity. |
-| Soft AV | Exact picture plus an eight-tick generated-audio release | Recommended AV-mask handoff. |
-| Detail AV | Disposable tapered-noise Hard AV picture prefix | Experimental 39-frame latent-noise comparison. |
+| Visual continuity | Carries a clean visual guide from the accepted predecessor. | Yes |
+| Independent scenes | Carries no predecessor picture. | For intentional cuts |
+| Hard picture + protected audio | Places an exact picture/audio prefix in the target. | Advanced |
+| Hard picture + smooth audio release | Protects picture while releasing generated audio gradually. | Advanced |
 
-The choice describes the boundary **entering** a scene. It does not redefine
-the completed predecessor.
+The choice applies to the boundary entering a scene. It does not change the
+completed predecessor.
 
-AV-mask transitions require `video` encode, `head` anchor, and an exact shared
-video/audio boundary. Start with 39 context frames. Expert shared-clock values
-are 39, 90, 141, 192, or 243 frames; Detail AV v2 specifically requires 39.
+Advanced Policy Override exposes Tone, Latent, Detail, Drift-Control, and
+Color-Stable Drift behavior. Keep those supplied settings unless you are
+running a controlled comparison.
 
-## Choose audio behavior
+## Choose an audio profile
 
-| Decision | Choices | Meaning |
-|---|---|---|
-| Final audio | Generated / Source / None | What Assemble places in the MP4. |
-| Source reference | On / Off | Whether the current source window guides H3. |
-| Generated continuity | On / Off | Whether the preceding sampled audio latent enters the next scene. |
+| Audio profile | Result |
+|---|---|
+| Generate audio | H3 creates the final sound and carries it between scenes. |
+| Generate fresh audio per scene | H3 creates sound without carrying the preceding audio latent. |
+| Lip-sync to source audio | Exact Source Timeline windows drive generation and remain the final soundtrack. |
+| Generate audio from source guide | Source sound guides H3, which creates the final sound. |
+| Use source soundtrack only | Source sound is used at assembly without guiding generation. |
+| No final audio | The final MP4 is silent. |
 
-Common combinations:
+For an exact song or dialogue track, add **Lip-Sync Options** only when you need
+pre-roll/lookahead control or a vocal timing mask. The original Source track
+still supplies final audio.
 
-| Goal | Final | Source reference | Generated continuity |
-|---|---|---|---|
-| Let H3 create a continuous soundtrack | Generated | Off | On |
-| Preserve a song, narration, or dialogue track exactly | Source | On | Off |
-| Preserve the source track but also carry generated sound internally | Source | On | On |
-| Produce silent final video | None | As needed | As needed |
+## Source Timeline
 
-Generated scene audio is still saved as WAV sidecars when connected to Segment
-+ Checkpoint, even if Source becomes the final soundtrack.
-
-## Trimming and final timing
-
-Loop Trim removes the repeated picture prefix. With `match_tail=true`, it also
-time-conforms the small H3 audio-grid mismatch to the exact delivered-picture
-duration. Connect its AUDIO output directly; masked-AV overlap audio travels
-privately inside that output to Segment + Checkpoint.
-
-`images_with_overlap` is a separate visual stream for assembly blending. It
-does not alter the normal hard-trimmed images or audio.
-
-## Generated audio sidecars
-
-When decoded audio reaches Segment + Checkpoint, each accepted scene saves an
-uncompressed WAV under:
+Register a long source track once:
 
 ```text
-ComfyUI/output/h3_chains/<run_name>/generated_audio/
+video/audio → Source Timeline → Loop Start
+                              → Preflight
 ```
 
-Completed assembly also writes a combined generated WAV even when Source is
-the selected final soundtrack. This keeps H3 ambience, effects, or performance
-available for post-production.
+Current Shot selects the exact scene-local window. Project Asset Carousel can
+also store one asset as the project's Source track and pass it through Plan.
 
-## Experimental source-reference alignment
+## Trimming and output
 
-For a 362-frame source window, stock H3 can produce one extra audio-reference
-latent step after padding. Current Shot's `align_audio_reference` option trims
-only the Ref2VA slice to 15.070 seconds. It does not change the full source
-track used by assembly. Leave it off for stock frame-exact comparisons.
+Loop Trim removes repeated incoming picture context and conforms generated
+audio to delivered video timing. Connect its media outputs to Segment +
+Checkpoint.
 
-## Measure an audio join
+Every connected generated soundtrack is retained as a WAV sidecar even when
+the final MP4 uses Source audio. Assemble normally follows the audio choice
+saved in Plan; its explicit source/generated/none settings are overrides.
 
-Place **Seam Probe** between the current untrimmed audio decode and Loop Trim.
-Connect the predecessor AV latent, H3 audio VAE, and the same `trim_frames`.
-It reports timing offset, correlation, broadband level step, and low-frequency
-ambience-floor change. Strongly periodic music can alias by one full cycle.
+## Legacy policies
 
-Next: [Source Timeline and tagged audio](References-and-Source-Media),
-[Plan reference](Plan-Reference), or [Troubleshooting](Troubleshooting).
+**Manual Chain Policy (Legacy)** remains available for existing graphs and
+unusual combinations. **Legacy 0.4 Policy Adapter** is for actual 0.4 imports.
+Prefer Generation Profile for new graphs.
+
+The repository's [detailed audio guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/docs/AUDIO_AND_CONTINUITY.md)
+covers per-scene overrides, AV timing, lip-sync masks, and experimental modes.

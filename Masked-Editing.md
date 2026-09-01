@@ -4,10 +4,10 @@
 
 | Goal | Start from |
 |---|---|
-| Inpaint, remove, replace, or outpaint a region | [Masked Video Inpaint](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20Video%20Inpaint.json) |
-| Continue a clip with protected picture and sound | [Masked AV Extension — Single Clip](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20AV%20Extension%20-%20Single%20Clip.json) |
-| Continue several reviewed scenes | [Masked AV Extension — Chain + Reference Image](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20AV%20Extension%20-%20Chain%20%2B%20Reference%20Image.json) |
-| Preserve both endpoints and generate the gap | [Two-Clip Masked AV Bridge](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20AV%20Bridge%20-%20Two%20Clips.json) |
+| Inpaint, remove, replace, or outpaint a region | [Masked Video Inpaint](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20Video%20Inpaint%20-%20MiniMax%20H3.json) |
+| Continue a clip with protected picture and sound | [Masked AV Extension — Single Clip](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20AV%20Extension%20-%20Single%20Clip%20-%20MiniMax%20H3.json) |
+| Continue several reviewed scenes | [Masked AV Extension — Chain + Reference Image](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20AV%20Extension%20-%20Chain%20%2B%20Reference%20Image%20-%20MiniMax%20H3.json) |
+| Preserve both endpoints and generate the gap | [Masked AV Bridge — Two Clips](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20AV%20Bridge%20-%20Two%20Clips%20-%20MiniMax%20H3.json) |
 
 ## Spatial editing path
 

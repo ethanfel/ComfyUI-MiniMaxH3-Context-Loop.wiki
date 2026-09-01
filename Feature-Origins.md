@@ -12,10 +12,11 @@ This project distinguishes five relationships:
 ## Original production-loop work
 
 The recursive scene Plan, visual editor, checkpoint/review loop, disk-backed
-assembly, Run Manager, prompt history, Source Timeline, audio/transition policy
-contracts, Preflight, structured scene dependencies, tagged-reference compiler,
-semantic picture anchors, Latent Guide, Tone Carry Guide, and recovery blend
-schedules are original implementations in this repository.
+assembly, Run Manager, Checkpoint Manager, Project Asset Carousel, prompt
+history, Source Timeline, Generation Profile and policy contracts, Preflight,
+structured scene dependencies, tagged-reference compiler, semantic picture
+anchors, final-cut alternates, Latent Guide, Tone Carry Guide, and recovery
+blend schedules are original implementations in this repository.
 
 They build on the attributed H3 continuity foundation and upstream ComfyUI
 interfaces below.

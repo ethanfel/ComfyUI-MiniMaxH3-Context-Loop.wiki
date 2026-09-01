@@ -7,6 +7,7 @@
 ### Create and control
 
 - [Plan and scene authoring](Plan-and-Scene-Authoring)
+- [Project Asset Carousel](Project-Assets)
 - [Continuity and audio](Continuity-and-Audio)
 - [References and source media](References-and-Source-Media)
 - [Masked editing](Masked-Editing)
@@ -21,7 +22,7 @@
 ### Look up
 
 - [Plan reference](Plan-Reference)
-- [Node reference](Node-Reference)
+- [Node guide](Node-Reference)
 - [Example assets](Example-Assets)
 - [Feature origins](Feature-Origins)
 - [All reference pages](Advanced-Reference)

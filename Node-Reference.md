@@ -1,70 +1,71 @@
-# Node reference
+# Node guide
 
-Nodes are under `conditioning/minimax/contex_loop`. Start from a maintained
-workflow; this page is for recognizing a node's role.
+Use this page to recognize the visible nodes and their normal connections.
+Start from a supplied workflow instead of rebuilding the recursive loop by
+hand.
 
-## Plan and policy
+## Disabled-node legend
 
-| Node | Purpose |
+| Representation | ComfyUI mode | Meaning |
+|---|---:|---|
+| **Solid card — ACTIVE** | `0` | Executes when its output is requested. |
+| **Grey dashed card — MUTED** | `2` | Remains in the graph but produces no output. |
+| **Dashed amber card — BYPASSED** | `4` | Skips its operation and forwards a compatible input. |
+
+The supplied generation examples keep **Load Manifest → Assemble later** muted.
+Unmute that pair only for recovery assembly. Some optional upscale attention
+overrides are bypassed intentionally for compatibility.
+
+## Main loop
+
+| Node | Normal input → output | Use it for |
+|---|---|---|
+| **Generation Profile** | continuity/audio choices → `chain_policy` | Choose normal behavior with two controls. |
+| **Plan** | prompts, `run_name`, size, policy → `plan` | Define the production. |
+| **Preflight** | Plan → checked Plan and report | Catch errors before model loading. |
+| **Loop Start** | checked Plan → flow and state | Start or resume the run. |
+| **Current Shot** | state → prompt, seed, timing, size | Drive the current scene. |
+| **Current Tagged Ref2VA Scene** | state, CLIP, VAEs, refs → conditioning and latent | Compile prompt-selected references in compact Ref2VA graphs. |
+| **Chain Context** | state, conditioning, VAE, latent → conditioned latent | Add the selected continuity. |
+| **Loop Trim** | decoded frames/audio and trim count → delivered media | Remove repeated incoming context. |
+| **Segment + Checkpoint** | state, media, latent → segment | Save the take and resume data. |
+| **Review Gate** | state and segment → reviewed segment | Approve, retry, reroll, or stop. |
+| **Loop End** | flow, state, media, latent, segment → manifest | Advance or finish the loop. |
+| **Assemble** | manifest → MP4 path | Join selected scenes and mux final audio. |
+
+## Authoring and media
+
+| Node | Use it for |
 |---|---|
-| **Transition Policy** | Selects Cut, Guide, latent, detail, Hard AV, or Soft AV behavior entering a scene. |
-| **Audio Policy** | Separates final soundtrack, source reference, and generated continuity. |
-| **Legacy 0.4 Policy Adapter** | Converts visible 0.4 controls into typed 0.5 policies. |
-| **Contex Loop Plan** | Stores dimensions, defaults, scenes, prompts, seeds, and run identity. |
-| **Scene Prompt Editor** | Stable large editor synchronized with Plan. |
-| **Rich Scene Prompt Editor** | Experimental rich prompt presentation and optional optimizer UI. |
-| **Plan Studio** | Experimental timeline authoring and source/reference comparison. |
-| **Chain Preflight** | Checks timing, source coverage, references, compatibility, and resume state before model loading. |
+| **Scene Prompt Editor** | Stable per-scene prompt editing and history. |
+| **Plan Studio (Experimental)** | Timeline placement, chapters, previews, and alternate final-cut takes. |
+| **Project Asset Carousel** | One library for project media, tags, and Source track. |
+| **Scene LoRA Scheduler** | Select different connected LoRA routes per scene. |
+| **Tagged Picture / Video / Motion / Audio Ref** | Register prompt-selected `@tag` media. |
+| **Scheduled Picture / Video / Audio Ref** | Assign media by scene number or range. |
+| **Source Timeline** | Register reusable source video/audio once. |
+| **Frame Gate** | Apply an opening image only to scene 1. Do not bypass it in I2V graphs. |
 
-## Loop body
+## Runs and recovery
 
-| Node | Purpose |
+| Node | Use it for |
 |---|---|
-| **Contex Loop Start** | Creates or resumes recursive state and loads the predecessor when required. |
-| **Current Shot** | Resolves the active prompt, seed, length, source window, transition, and context. |
-| **Contex Loop Context** | Applies Guide or AV-prefix continuity and returns the sampler target latent. |
-| **Contex Loop Trim** | Removes the repeated prefix and time-conforms decoded audio. |
-| **Segment + Checkpoint** | Saves scene video, audio, latent, dependencies, and recovery metadata atomically. |
-| **Review Gate** | Approves, retries, rerolls, or stops after a safe checkpoint. |
-| **Contex Loop End** | Advances recursion and emits the completed/partial manifest. |
-| **Contex Loop Assemble** | Joins accepted scenes and selects the final soundtrack. |
-
-## Recovery and utilities
-
-| Node | Purpose |
-|---|---|
-| **Run Manager** | Browses runs, restores Plans, and archives loader-backed assets. |
-| **Load Manifest** | Recovers accepted scenes without rerendering. |
-| **Export PNG Sequence** | Re-decodes checkpoint latents one scene at a time. |
-| **Seam Probe** | Measures audio timing, correlation, level, and ambience-floor changes. |
-| **Existing Video Context** | Normalizes an imported predecessor and optionally prepends it in assembly. |
-| **Frame Gate** | Sends an opening image only to scene 1 and passes optional last frames. |
-| **Frame Index Switch** | Chooses indexed last-frame images by scene number. |
-
-## References and media
-
-| Node | Purpose |
-|---|---|
-| **Source Timeline** | Registers file-backed picture/audio once for lazy scene slicing and recovery. |
-| **Tagged Picture / Video / Motion / Audio Ref** | Registers stable `@tags` for prompt-driven activation. |
-| **Tagged Ref2VA** | Resolves active tags, labels native media, and builds per-scene Ref2VA conditioning. |
-| **Source Timeline Scene Preview** | Decodes one selected source window for inspection. |
-| **Lazy Motion Scene Preview** | Previews the selected active motion-reference window. |
-| **Scheduled Picture / Video / Audio Ref** | Legacy numeric scene-range registration. |
-| **Scheduled Ref2VA** | Legacy schedule compiler and conditioning wrapper. |
-| **Patch Priority** | Claims only a recognized shared H3 compatibility patch family. |
+| **Run Manager** | Restore a Plan, Source Timeline, and archived loader assets. |
+| **Checkpoint Manager** | Inspect branches and alternates, activate a take, or remove safe leaves. |
+| **Load Manifest** | Load accepted scenes without rendering. Usually muted. |
+| **Export PNG Sequence** | Re-decode saved H3 latents to frames. |
+| **Full-Chain Latent Video Adapter** | Build a continuous disk-backed input for SeedVR2. |
 
 ## Masked editing
 
-| Node | Purpose |
+| Node | Use it for |
 |---|---|
-| **Masking · Loop Source AV Target** | Selects the current source interval and encodes it into the stock H3 joint target. |
-| **Masking · Loop Mask Slice** | Broadcasts one mask or slices a tracked timeline with the same overlap as the scene. |
-| **Masking · Grid Preview** | Shows effective causal 32×32 source-pixel generation cells. |
-| **Masking · Apply Target Mask** | Adds exact causal/token video masks and the chosen audio mask. |
-| **Masking · Trim Source AV** | Trims arbitrary source picture/audio to one valid H3 run. |
-| **Masking · Master Audio + Video Prefix** | Protects an exact master-audio interval and optional preceding picture context. |
-| **Masking · Two-Clip AV Bridge** | Protects a source tail and destination head while generating the middle. |
+| **Loop Source AV Target** | Slice and encode the current source interval. |
+| **Loop Mask Slice** | Keep static or tracked masks aligned with scene timing. |
+| **Grid Preview** | Inspect the exact H3 cells that will change. |
+| **Apply Target Mask** | Attach spatial and audio denoise masks. |
+| **Master Audio + Video Prefix** | Protect exact source audio and an incoming picture prefix. |
+| **Two-Clip AV Bridge** | Protect both ends and generate the middle gap. |
 
-Conditional and diagnostic sockets may be hidden in the normal interface, but
-their backend positions remain for saved-workflow compatibility.
+The repository's [full node guide](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/docs/NODE_REFERENCE.md)
+lists sockets, optional inputs, and advanced groups.

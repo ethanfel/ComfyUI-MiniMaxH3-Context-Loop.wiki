@@ -1,61 +1,91 @@
 # Getting started
 
-## Requirements
+This is the shortest path from installation to one assembled video.
 
-- A current ComfyUI build containing native **Add Guide for MiniMax H3** from
-  [ComfyUI PR #15439](https://github.com/Comfy-Org/ComfyUI/pull/15439).
-- The H3 model, text encoder, video VAE, audio VAE, and any LoRA selected by
-  your chosen workflow. Model files are not bundled.
-- `ffmpeg` on `PATH` is preferred. Review and assembly can fall back to
-  ComfyUI's bundled PyAV.
-
-## Install version 0.5
+## 1. Install
 
 From `ComfyUI/custom_nodes`:
 
 ```bash
-git clone --branch feature/0.5-workflow-ux \
+git clone https://github.com/seitanism/ComfyUI-H3-Motion-Context-MultiRef.git
+git clone --branch nightly \
   https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop.git
 ```
 
-Restart ComfyUI and reload the browser.
+Restart ComfyUI. Use a current build with native **Add Guide for MiniMax H3**
+support. `ffmpeg` is recommended; PyAV is the fallback where supported.
 
-## Your first run
+You need your own H3 diffusion model, text encoder, video VAE, and audio VAE.
 
-1. Download [T2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20T2V%20-%20Normal.json)
-   or choose another example in the [workflow chooser](Workflow-Chooser).
-2. Drag the JSON onto the ComfyUI canvas.
-3. Resolve any red model selections. The example model files are not bundled.
-4. Give **MiniMax H3 Contex Loop Plan** a unique `run_name`.
-5. Edit the scene prompts in Plan or Scene Prompt Editor.
-6. Keep Guide and Generated audio for the simplest first test.
-7. Queue the graph. Preflight should complete before H3 model execution.
-8. At Review Gate, approve the scene, retry it with an edited prompt, reroll
-   its seed, or approve and stop.
-9. Assemble the completed or partial manifest.
+## 2. Open an example
 
-Existing MP4 files are not overwritten. A collision produces `_001`, `_002`,
-and so on.
+Start with [T2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/T2V%20Normal%20-%20MiniMax%20H3.json),
+or use the [workflow chooser](Workflow-Chooser).
 
-## Good first settings
+Select the four model files. Some examples also need media copied from
+`example_workflows/assets/` into `ComfyUI/input/`; see [Example assets](Example-Assets).
 
-| Setting | Start with |
+## 3. Edit only the first-run controls
+
+1. Give **Plan** a short, unique `run_name`.
+2. Replace the sample scene prompts.
+3. Keep the example dimensions and duration.
+4. Keep **Generation Profile** on visual continuity and generated audio.
+5. Keep **Review Gate** enabled with one candidate.
+
+Reusing `run_name` exposes the same checkpoint history. Use a new name for a
+new production.
+
+## 4. Leave recovery nodes muted
+
+Most generation examples contain this grey recovery branch:
+
+```text
+[MUTED] Load Manifest  ──>  [MUTED] Assemble later
+```
+
+Muted nodes are saved in the workflow but do not execute. Leave this pair
+muted while generating. The active Assemble node handles the normal final MP4.
+
+## 5. Queue and review
+
+Preflight checks the Plan before the large models load. After each saved take,
+Review Gate offers:
+
+| Action | Result |
 |---|---|
-| Canvas | `960 × 544` or the example default |
-| Transition | Guide |
-| Audio | Generated final audio; generated continuity on |
-| Encode / anchor | `video` / `head` |
-| Timing | Keep the example's frame counts |
+| **Approve & continue** | Accept the take and render the next scene. |
+| **Retry** | Render the same scene again. |
+| **Reroll seed** | Change only this scene's seed, then retry it. |
+| **Approve & stop** | Keep a valid partial run and stop. |
 
-H3 dimensions must be multiples of 32. Scene lengths are normalized upward to
-the `17k+5` frame grid.
+After the last approval, Assemble writes the final MP4.
 
-## Example assets
+## 6. Find the result
 
-Some workflows need bundled images, masks, or footage copied into
-`ComfyUI/input/`. [Example assets](Example-Assets) lists the exact files,
-sources, and licenses.
+```text
+ComfyUI/output/h3_chains/<run_name>/
+├── checkpoints/
+├── segments/
+└── final/
+```
 
-Next: [Choose a workflow](Workflow-Chooser),
-[write a Plan](Plan-and-Scene-Authoring), or
-[understand continuity](Continuity-and-Audio).
+Use Run Manager or Checkpoint Manager instead of manually editing revision
+files.
+
+## Assemble without rendering
+
+Open the same Plan and `run_name`, unmute **Load Manifest → Assemble later**,
+then queue only that Assemble node. The sampler body does not run.
+
+## Common problems
+
+| Symptom | Check |
+|---|---|
+| Missing Motion Context node | Install or update the MultiRef companion pack, then restart. |
+| Queue pauses after one scene | Review Gate is waiting for a choice. |
+| Opening image repeats in every scene | Keep Frame Gate active. |
+| No final MP4 | Approve the last scene and confirm the active Assemble node is enabled. |
+| Resume is rejected | Restore the original generation inputs or use a new `run_name`. |
+
+Next: [choose a workflow](Workflow-Chooser) or [read the node guide](Node-Reference).

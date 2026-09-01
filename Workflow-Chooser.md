@@ -1,52 +1,39 @@
 # Workflow chooser
 
-Start from a maintained example. Building the recursive loop by hand is an
-advanced task.
+Choose the smallest graph that matches your input. Start with **Normal**;
+Studio adds editorial tools but uses the same sampler.
 
-| I want to… | Open this workflow |
+| Starting point | Recommended workflow |
 |---|---|
-| Generate from text | [T2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20T2V%20-%20Normal.json) |
-| Animate an opening image | [I2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20I2V%20-%20Normal.json) |
-| Move between indexed first/last images | [FL2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20FL2V%20-%20Normal.json) |
-| Use pictures only when named in a scene prompt | [Ref2V Tagged](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20Ref2V%20-%20Tagged.json) |
-| Use the experimental Studio timeline | [T2V Studio](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20T2V%20-%20Studio.json), [I2V Studio](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20I2V%20-%20Studio.json), or [Ref2V Studio Tagged](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20Ref2V%20-%20Studio%20Tagged.json) |
-| Guide scenes with a source soundtrack | [Ref2V Studio Tagged Source Audio](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20Ref2V%20-%20Studio%20Tagged%20Source%20Audio.json) |
-| Inpaint a fixed or tracked region | [Masked Video Inpaint](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20Video%20Inpaint.json) |
-| Continue one existing clip | [Masked AV Extension — Single Clip](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20AV%20Extension%20-%20Single%20Clip.json) |
-| Build a reviewed multi-scene extension | [Masked AV Extension — Chain + Reference Image](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20AV%20Extension%20-%20Chain%20%2B%20Reference%20Image.json) |
-| Generate the gap between two clips | [Two-Clip Masked AV Bridge](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/feature/0.5-workflow-ux/example_workflows/MiniMax%20H3%20-%20Masked%20AV%20Bridge%20-%20Two%20Clips.json) |
+| Text only | [T2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/T2V%20Normal%20-%20MiniMax%20H3.json) |
+| One opening image | [I2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/I2V%20Normal%20-%20MiniMax%20H3.json) |
+| First and last images | [FL2V Normal](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/FL2V%20Normal%20-%20MiniMax%20H3.json) |
+| A few global Ref2VA references | [Ref2V Basic](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Ref2V%20Basic%20-%20MiniMax%20H3.json) |
+| Prompt-selected references | [Ref2V Tagged](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Ref2V%20Tagged%20-%20MiniMax%20H3.json) |
+| Prompt-selected references plus source audio | [Ref2V Studio Tagged Source Audio](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Ref2V%20Studio%20Tagged%20Source%20Audio%20-%20MiniMax%20H3.json) |
+| Video inpainting | [Masked Video Inpaint](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20Video%20Inpaint%20-%20MiniMax%20H3.json) |
+| Ref2VA-guided inpainting | [Ref2V Masked Video Inpaint](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Ref2V%20Masked%20Video%20Inpaint%20-%20MiniMax%20H3.json) |
+| Continue one clip | [Masked AV Extension — Single Clip](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20AV%20Extension%20-%20Single%20Clip%20-%20MiniMax%20H3.json) |
+| Continue a reviewed chain | [Masked AV Extension — Chain](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20AV%20Extension%20-%20Chain%20%2B%20Reference%20Image%20-%20MiniMax%20H3.json) |
+| Fill the gap between two clips | [Masked AV Bridge — Two Clips](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/blob/nightly/example_workflows/Masked%20AV%20Bridge%20-%20Two%20Clips%20-%20MiniMax%20H3.json) |
+| Upscale a saved run | [Deferred-upscale examples](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/tree/nightly/example_workflows#deferred-upscale) |
 
-## Normal or Studio?
+## Labels used in the graphs
 
-- **Normal** uses the standard Plan and Scene Prompt Editor. Choose this first.
-- **Studio** adds the experimental timeline-oriented Plan Studio and Rich Scene
-  Prompt Editor. It does not improve or otherwise change the sampling graph.
+| Label | Meaning |
+|---|---|
+| **Normal** | Standard Plan and Scene Prompt Editor. Start here. |
+| **Studio** | Experimental Plan Studio and rich editor. Sampling is unchanged. |
+| **Experimental** | Useful test graph, not a default recommendation. |
+| **Muted** | Mode `2`; present but does not run. |
+| **Bypassed** | Mode `4`; forwards a compatible input without applying its operation. |
 
-## Active or archived?
+Most generation examples ship with a muted **Load Manifest → Assemble later**
+branch. Leave it muted during generation. See [Node guide](Node-Reference) for
+the disabled-node legend.
 
-Maintained v0.5 workflows live directly in `example_workflows/`. Older numeric
-schedule, v2, and research graphs live in `example_workflows/Archive/`. They
-remain useful for migration and compatibility, but are not recommended starting
-points.
+Older examples are kept in `example_workflows/Archive/`. Use them only to
+reproduce or migrate an older graph.
 
-## What each family demonstrates
-
-- **T2V:** two generated scenes, one sampling body, generated audio, and a
-  standard 22-frame Guide transition.
-- **I2V:** the opening image passes only to scene 1; later scenes continue from
-  Motion Context instead of reapplying the image.
-- **FL2V:** Frame Index Switch alternates explicit last-frame destinations by
-  scene index.
-- **Ref2V:** Basic uses global native references; Tagged activates readable
-  `@tags`; Studio adds experimental timeline authoring and run restoration.
-- **Source Audio Ref2V:** Source Timeline registers one full track, and Current
-  Shot provides exact scene-local reference slices.
-- **Masked inpaint:** source AV, mask slicing, exact H3 mask cells, checkpoints,
-  review, and assembly remain in the normal loop.
-- **Masked extension:** a protected 39-frame picture/audio prefix continues
-  existing footage; the chained version adds review and a tagged image ref.
-- **Bridge:** protects both endpoints and generates only the missing middle in
-  one non-recursive target.
-
-See [Example assets](Example-Assets) before opening I2V, FL2V, Ref2V, or masked
-examples. See [Node reference](Node-Reference) when identifying graph stages.
+See the repository's [full workflow catalog](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Contex-Loop/tree/nightly/example_workflows)
+for specialized and deferred-upscale requirements.
